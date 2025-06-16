@@ -1,0 +1,227 @@
+/* style.css - Thème Orinoco Caméras Vintage */
+
+:root {
+  --primary-color: #2c3e50;
+  --secondary-color: #18bc9c;
+  --accent-color: #f39c12;
+  --bg-color: #f4f4f4;
+  --text-color: #333;
+  --heading-font: 'Georgia', serif;
+  --body-font: 'Arial', sans-serif;
+  --max-width: 1200px;
+}
+
+/* Réinitialisation basique */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--body-font);
+  color: var(--text-color);
+  background-color: var(--bg-color);
+  line-height: 1.6;
+  padding: 0 1rem;
+}
+
+a {
+  color: var(--secondary-color);
+  text-decoration: none;
+}
+a:hover {
+  text-decoration: underline;
+}
+
+header {
+  background-color: var(--primary-color);
+  color: white;
+  padding: 1rem 0;
+  margin-bottom: 2rem;
+}
+header h1 {
+  font-family: var(--heading-font);
+  text-align: center;
+  font-size: 2rem;
+}
+header nav {
+  text-align: center;
+  margin-top: 0.5rem;
+}
+header nav a {
+  margin: 0 1rem;
+  color: white;
+  font-weight: bold;
+}
+
+main {
+  max-width: var(--max-width);
+  margin: 0 auto 2rem;
+}
+
+/* Liste des produits */
+.product-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem;
+}
+.product-card {
+  background-color: white;
+  border-radius: 0.5rem;
+  overflow: hidden;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.3s ease;
+}
+.product-card:hover {
+  transform: translateY(-5px);
+}
+.product-img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+.product-card .product-name {
+  font-family: var(--heading-font);
+  font-size: 1.2rem;
+  margin: 1rem;
+}
+.product-card .product-price {
+  margin: 0 1rem;
+  font-weight: bold;
+  color: var(--accent-color);
+}
+.product-card .product-link {
+  margin: 1rem;
+  padding: 0.5rem;
+  background-color: var(--secondary-color);
+  color: white;
+  text-align: center;
+  border-radius: 0.25rem;
+  transition: background-color 0.3s ease;
+}
+.product-card .product-link:hover {
+  background-color: var(--accent-color);
+}
+
+/* Détail du produit */
+#product-detail {
+  background-color: white;
+  padding: 2rem;
+  border-radius: 0.5rem;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+}
+#product-detail img {
+  width: 100%;
+  border-radius: 0.5rem;
+  object-fit: cover;
+}
+#product-detail h2 {
+  grid-column: span 2;
+  font-family: var(--heading-font);
+  margin-bottom: 1rem;
+}
+#product-detail p {
+  margin-bottom: 1rem;
+}
+#lens-select {
+  width: 100%;
+  padding: 0.5rem;
+  margin-bottom: 1rem;
+}
+#add-to-cart {
+  padding: 0.75rem;
+  background-color: var(--secondary-color);
+  color: white;
+  border: none;
+  border-radius: 0.25rem;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: background-color 0.3s ease;
+}
+#add-to-cart:hover {
+  background-color: var(--accent-color);
+}
+
+/* Panier */
+#cart-items, #order-form-section {
+  background-color: white;
+  padding: 2rem;
+  margin-bottom: 2rem;
+  border-radius: 0.5rem;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+.cart-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid #eee;
+}
+#cart-total {
+  font-size: 1.2rem;
+  font-weight: bold;
+  text-align: right;
+  margin-top: 1rem;
+}
+form div {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 1rem;
+}
+form label {
+  margin-bottom: 0.5rem;
+  font-weight: bold;
+}
+form input {
+  padding: 0.5rem;
+  border: 1px solid #ccc;
+  border-radius: 0.25rem;
+}
+form input:focus {
+  outline: none;
+  border-color: var(--secondary-color);
+}
+#error, #form-error {
+  color: red;
+  margin-top: 0.5rem;
+}
+#order-btn {
+  padding: 0.75rem;
+  background-color: var(--primary-color);
+  color: white;
+  border: none;
+  border-radius: 0.25rem;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: background-color 0.3s ease;
+}
+#order-btn:hover {
+  background-color: var(--accent-color);
+}
+
+/* Confirmation */
+#confirm-main {
+  background-color: white;
+  padding: 2rem;
+  border-radius: 0.5rem;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  text-align: center;
+  max-width: 600px;
+  margin: 2rem auto;
+}
+#confirm-msg {
+  font-size: 1.2rem;
+  margin-bottom: 1.5rem;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  #product-detail {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>Votre panier – Orinoco</title>
+  <link rel="stylesheet" href="styles/style.css" />
+</head>
+<body>
+  <header>
+    <h1>Orinoco – Caméras Vintage</h1>
+    <nav>
+      <a href="index.html">Accueil</a>
+      <a href="panier.html">Panier</a>
+    </nav>
+  </header>
+  <main>
+    <section id="cart-items">
+      <h2>Panier</h2>
+      <div id="cart-list">
+        <!-- Liste des produits du panier (générée en JS) -->
+      </div>
+      <p id="cart-total"><!-- Total dynamique --></p>
+    </section>
+
+    <section id="order-form-section">
+      <h2>Passer commande</h2>
+      <form id="order-form">
+        <div>
+          <label for="firstName">Prénom:</label>
+          <input type="text" id="firstName" name="firstName" required />
+        </div>
+        <div>
+          <label for="lastName">Nom:</label>
+          <input type="text" id="lastName" name="lastName" required />
+        </div>
+        <div>
+          <label for="address">Adresse:</label>
+          <input type="text" id="address" name="address" required />
+        </div>
+        <div>
+          <label for="city">Ville:</label>
+          <input type="text" id="city" name="city" required />
+        </div>
+        <div>
+          <label for="email">Email:</label>
+          <input type="email" id="email" name="email" required />
+        </div>
+        <button type="submit" id="order-btn">Valider la commande</button>
+      </form>
+      <p id="form-error" class="error"></p>  <!-- zone d'affichage des erreurs de validation -->
+    </section>
+  </main>
+  <script src="scripts/panier.js"></script>
+</body>
+</html>
